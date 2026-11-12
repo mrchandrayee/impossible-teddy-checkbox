@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111014">
+  <title>Impossible Teddy Checkbox</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page">
+    <header class="page-heading">
+      <h1>Impossible teddy<br>Checkbox</h1>
+      <p>Try to turn it on. The teddy has other plans.</p>
+    </header>
+
+    <section class="demo" aria-label="Impossible teddy checkbox demo">
+      <div class="toggle-area">
+        <div class="speech" id="speech" aria-live="polite">Not so fast!</div>
+        <div class="teddy" id="teddy" aria-hidden="true">
+          <div class="ear left"></div><div class="ear right"></div>
+          <div class="head">
+            <div class="eye eye-left"></div><div class="eye eye-right"></div>
+            <div class="muzzle"><span class="nose"></span><span class="mouth"></span></div>
+            <div class="blush blush-left"></div><div class="blush blush-right"></div>
+          </div>
+          <div class="body-bear"></div>
+          <div class="paw paw-left"></div><div class="paw paw-right"></div>
+        </div>
+        <label class="switch" for="teddyToggle">
+          <input type="checkbox" id="teddyToggle" aria-describedby="toggleHint">
+          <span class="track"><span class="thumb"></span></span>
+        </label>
+      </div>
+      <p class="hint" id="toggleHint">Click the switch to try your luck</p>
+      <p class="state" id="stateText" aria-live="polite">Status: OFF</p>
+      <button class="reset" id="resetButton" type="button">Reset the teddy</button>
+    </section>
+
+    <section class="code-layout" aria-label="Code shown in the tutorial">
+      <article class="code-window html-window">
+        <div class="window-bar"><span></span><span></span><span></span><b>index.html</b></div>
+        <pre><code><em>body</em> {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: #171419;
+}
+<em>.toggle</em> {
+  position: relative;
+  width: 50px;
+  height: 28px;
+  border-radius: 20px;
+  background: #aaa;
+  cursor: pointer;
+}
+<em>.toggle input</em> {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}</code></pre>
+      </article>
+      <article class="code-window css-window">
+        <div class="window-bar"><span></span><span></span><span></span><b>style.css</b></div>
+        <pre><code><em>.toggle input:checked</em> + .slider {
+  background: #20df83;
+}
+<em>.slider:before</em> {
+  content: "";
+  position: absolute;
+  height: 22px;
+  width: 22px;
+  left: 3px;
+  bottom: 3px;
+  border-radius: 50%;
+  background: white;
+  transition: .3s;
+}
+<em>input:checked + .slider:before</em> {
+  transform: translateX(22px);
+}</code></pre>
+      </article>
+      <article class="code-window html-small">
+        <div class="window-bar"><span></span><span></span><span></span><b>HTML</b></div>
+        <pre><code><em>&lt;label</em> class=<strong>"toggle"</strong><em>&gt;</em>
+  <em>&lt;input</em> type=<strong>"checkbox"</strong><em>&gt;</em>
+  <em>&lt;span</em> class=<strong>"slider"</strong><em>&gt;&lt;/span&gt;</em>
+<em>&lt;/label&gt;</em></code></pre>
+      </article>
+    </section>
+    <footer>
+      <span class="avatar">WD</span>
+      <span><b>Web Developer</b><small>coding interactions</small></span>
+      <span class="footer-tag">HTML · CSS · JS</span>
+    </footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
